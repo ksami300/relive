@@ -20,19 +20,46 @@ const TASKS: CalmTask[] = [
   {
     id: "breath-10",
     level: "low",
-    titleSr: "10 dubokih, sporih udaha",
-    titleEn: "10 Deep, Slow Breaths",
+    titleSr: "10 dubokih, sporih udaha (4-2-6 ritam)",
+    titleEn: "10 Deep, Slow Breaths (4-2-6 Rhythm)",
     descSr: "Udahni polako kroz nos (4s), zadrži kratko (2s) i izdahni dugo kroz usta (6s). Klikni dugme ispod za svaki završeni udah.",
     descEn: "Inhale slowly through your nose (4s), hold briefly (2s), and exhale slowly (6s). Tap below after each breath.",
     type: "breathing",
   },
   {
-    id: "walk-5",
+    id: "sunlight-5",
     level: "low",
-    titleSr: "Lagana šetnja od 5 minuta",
-    titleEn: "5-Minute Mindful Walk",
-    descSr: "Ustani od ekrana, prošetaj laganim tempom po sobi ili napolju i fokusiraj pogled na udaljene predmete.",
-    descEn: "Step away from the screen, walk gently indoors or outside, and focus your eyes on distant objects.",
+    titleSr: "Izađi na sunce i dnevno svetlo (3–5 minuta)",
+    titleEn: "Step Into Natural Sunlight (3–5 Minutes)",
+    descSr: "Izađi napolje ili stani pored otvorenog prozora na dnevno svetlo bez naočara za sunce. Prirodna svetlost direktno resetuje kortizol i podiže fokus.",
+    descEn: "Step outside or stand by an open window in natural daylight. Morning or afternoon light resets cortisol and stabilizes mood.",
+    type: "action",
+  },
+  {
+    id: "grounding-54321",
+    level: "low",
+    titleSr: "Psihološki trik 5-4-3-2-1 (trenutno uzemljenje)",
+    titleEn: "5-4-3-2-1 Sensory Grounding Trick",
+    descSr: "Pogledaj oko sebe i naglas nabroj: 5 stvari koje vidiš, 4 koje možeš da dodirneš, 3 zvuka koja čuješ, 2 mirisa i 1 stvar koja ti sada prija.",
+    descEn: "Look around and name: 5 things you see, 4 you can touch, 3 sounds you hear, 2 scents, and 1 thing that feels steady right now.",
+    type: "action",
+  },
+  {
+    id: "panoramic-walk",
+    level: "low",
+    titleSr: "Šetnja od 5 minuta sa pogledom u daljinu",
+    titleEn: "5-Minute Panoramic Horizon Walk",
+    descSr: "Ostavi telefon, prošetaj 5 minuta i gledaj široko u daljinu umesto u jednu tačku. Panoramski vid fiziološki gasi alarm u mozgu.",
+    descEn: "Put your phone down, walk for 5 minutes, and widen your gaze toward the horizon. Panoramic vision turns off the brain's stress alarm.",
+    type: "action",
+  },
+  {
+    id: "jaw-drop",
+    level: "low",
+    titleSr: "Opusti vilicu, spusti ramena i popij čašu hladne vode",
+    titleEn: "Unclench Jaw, Drop Shoulders & Drink Cold Water",
+    descSr: "Odvoji jezik od nepca, pusti da donja vilica blago padne, spusti ramena 3 cm naniže i polako popij celu čašu hladne vode.",
+    descEn: "Drop your tongue from the roof of your mouth, unclench your jaw, drop your shoulders, and slowly drink a full glass of cold water.",
     type: "action",
   },
   {
@@ -45,21 +72,48 @@ const TASKS: CalmTask[] = [
     type: "journal",
   },
   {
-    id: "sprint-release",
+    id: "physio-sigh",
     level: "high",
-    titleSr: "Fizičko pražnjenje tenzije (kratko trčanje ili brzi hod)",
-    titleEn: "Physical Tension Release (Short Run or Brisk Walk)",
-    descSr: "Visok stres stvara višak adrenalina u mišićima. Istrči kratko, uradi 20 čučnjeva ili hodaj brzim tempom 3 minuta da telo sagori napetost.",
-    descEn: "High stress floods muscles with adrenaline. Do a quick run, 20 squats, or a 3-minute brisk walk to burn off tension.",
+    titleSr: "Fiziološki uzdah (najbrže obaranje pulsa)",
+    titleEn: "Physiological Sigh (Fastest Heart-Rate Reset)",
+    descSr: "Udahni duboko na nos, odmah dodaj još jedan kratak udah na nos do vrha pluća, pa izdahni dugo i glasno na usta. Ponovi 10 puta.",
+    descEn: "Take a deep inhale through your nose, immediately take a second short top-up inhale, then exhale long and slow through your mouth. Repeat 10 times.",
+    type: "breathing",
+  },
+  {
+    id: "pillow-release",
+    level: "high",
+    titleSr: "Udari jastuk ili vrisni u jastuk (izbaci bes iz tela)",
+    titleEn: "Punch or Scream Into a Pillow (Release Pent-Up Anger)",
+    descSr: "Uzmi jastuk i udari ga 15–20 puta punom snagom ili vrisni u njega iz sveg glasa. Potisnuti bes i napetost moraju fizički da izađu iz mišića.",
+    descEn: "Grab a pillow and punch it 15–20 times or scream into it at full volume. Trapped anger and adrenaline need a safe physical exit.",
     type: "action",
   },
   {
     id: "cold-water",
     level: "high",
-    titleSr: "Hladna voda i glasno izdisanje (reset nervnog sistema)",
-    titleEn: "Cold Water Face Splash & Vocal Exhale",
-    descSr: "Umij lice hladnom vodom 20 sekundi ili pusti glasno, dugo izdisanje (ili vrisak u jastuk ako si sam) da aktiviraš vagus nerv i spustiš puls.",
-    descEn: "Splash cold water on your face for 20 seconds or let out a deep audible sigh to activate your vagus nerve and lower heart rate.",
+    titleSr: "Hladna voda na lice 20s (ronilački refleks)",
+    titleEn: "Cold Water Face Splash 20s (Mammalian Dive Reflex)",
+    descSr: "Umij lice ledenom vodom 20 sekundi ili prisloni hladnu oblogu na obraze i čelo. Telo automatski aktivira vagus nerv i usporava puls.",
+    descEn: "Splash ice-cold water on your face for 20 seconds. This triggers the dive reflex, activating your vagus nerve and slowing your heart rate.",
+    type: "action",
+  },
+  {
+    id: "sprint-release",
+    level: "high",
+    titleSr: "Brzo sagorevanje adrenalina (20 čučnjeva ili trčanje)",
+    titleEn: "Burn Off Adrenaline (20 Squats or Short Sprint)",
+    descSr: "Visok stres puni mišiće adrenalinom. Uradi 20 brzih čučnjeva, sklekove ili istrči 2 minuta da telo potroši stresne hormone.",
+    descEn: "Acute stress floods muscles with adrenaline. Do 20 fast squats, push-ups, or a 2-minute brisk run so your body burns off stress hormones.",
+    type: "action",
+  },
+  {
+    id: "jacobson-tense",
+    level: "high",
+    titleSr: "Stegni sve mišiće 5 sekundi pa naglo opusti (5x)",
+    titleEn: "Tense Every Muscle for 5s Then Release (5x)",
+    descSr: "Stisni pesnice, ramena, stomak i noge najjače što možeš 5 sekundi uz udah, pa uz dug izdah sve naglo opusti kao krpena lutka.",
+    descEn: "Clench fists, shoulders, core, and legs as hard as you can for 5 seconds while inhaling, then exhale and drop all tension at once.",
     type: "action",
   },
   {
@@ -79,6 +133,7 @@ function UserDashboardPage() {
   const [step, setStep] = useState<"assess" | "exercise" | "recheck">("assess");
   const [stressLevel, setStressLevel] = useState<number>(5);
   const [taskIndex, setTaskIndex] = useState<number>(0);
+  const [swapCount, setSwapCount] = useState<number>(0);
   const [breathCount, setBreathCount] = useState<number>(0);
   const [journalText, setJournalText] = useState<string>("");
   const [playingFreq, setPlayingFreq] = useState<number | null>(null);
@@ -95,10 +150,13 @@ function UserDashboardPage() {
   };
 
   const pool = TASKS.filter((t) => (stressLevel <= 5 ? t.level === "low" : t.level === "high"));
-  const currentTask = pool[taskIndex % pool.length] || TASKS[0];
+  const forcedBreathing = swapCount >= 3;
+  const breathingTask = pool.find((t) => t.type === "breathing") || TASKS[0];
+  const currentTask = forcedBreathing ? breathingTask : (pool[taskIndex % pool.length] || TASKS[0]);
 
   const handleStartSession = async () => {
     setSaving(true);
+    setSwapCount(0);
     setBreathCount(0);
     setJournalText("");
     try {
@@ -109,9 +167,14 @@ function UserDashboardPage() {
   };
 
   const handleSwapTask = () => {
+    const nextSwap = swapCount + 1;
+    setSwapCount(nextSwap);
     setTaskIndex((prev) => prev + 1);
     setBreathCount(0);
     setJournalText("");
+    if (nextSwap >= 3) {
+      setStatusNote(lang === "SR" ? "Dobro, polako, smiri se. Prvo samo diši — uradi makar ovu jednu kratku vežbu disanja da spustiš puls, pa nastavljamo dalje." : "Okay, slow down and take a breath. Just do this one short breathing exercise first to lower your pulse, then we continue.");
+    }
   };
 
   const handleFinishExercise = () => {
@@ -215,9 +278,9 @@ function UserDashboardPage() {
               <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-bold">
                 {lang === "SR" ? `Nivo stresa: ${stressLevel}/10 (${stressLevel * 10}%)` : `Stress Level: ${stressLevel}/10 (${stressLevel * 10}%)`}
               </span>
-              <button type="button" onClick={handleSwapTask} className="text-xs font-bold text-sky-300 underline hover:text-white">
+              {!forcedBreathing && <button type="button" onClick={handleSwapTask} className="text-xs font-bold text-sky-300 underline hover:text-white">
                 {lang === "SR" ? "Ne mogu ovo sada — daj mi drugi način" : "Can't do this now — give me another way"}
-              </button>
+              </button>}
             </div>
             <div className="space-y-2">
               <h3 className="text-2xl font-black text-white">{lang === "SR" ? currentTask.titleSr : currentTask.titleEn}</h3>
