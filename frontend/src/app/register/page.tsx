@@ -66,6 +66,7 @@ export default function CalmRegisterPage() {
             {loading ? "Kreiram profil..." : "Kreiraj besplatan nalog"}
           </button>
         </form>
+        <div className="pt-2"><a href="/demo" className="block w-full py-2.5 text-center rounded-xl border border-sky-400/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 text-xs font-bold transition">Isprobaj odmah bez registracije (1 besplatna vežba)</a></div>
 
         <div className="text-center text-xs text-sky-200/80">
           Već imaš nalog?{" "}

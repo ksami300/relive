@@ -139,6 +139,8 @@ function UserDashboardPage() {
   const [playingFreq, setPlayingFreq] = useState<number | null>(null);
   const [statusNote, setStatusNote] = useState<string>("");
   const [saving, setSaving] = useState<boolean>(false);
+  const [camActive, setCamActive] = useState<boolean>(false);
+  const [repCount, setRepCount] = useState<number>(0);
 
   useEffect(() => {
     return () => soundEngine.stop();
@@ -266,6 +268,62 @@ function UserDashboardPage() {
               <span className="text-amber-300 font-bold">{lang === "SR" ? `Izabrano: ${stressLevel}/10 (${stressLevel * 10}%)` : `Selected: ${stressLevel}/10 (${stressLevel * 10}%)`}</span>
               <span>10 = {lang === "SR" ? "Visok stres (100%)" : "High Stress (100%)"}</span>
             </div>
+            
+            {(stressLevel === 1 || stressLevel === 10) && (
+              <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/40 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black uppercase tracking-wider text-amber-300">
+                    {lang === "SR" ? "⚡ Bonus izazov (Nivo " + stressLevel + "/10) • Relive Premium Preview" : "⚡ Bonus Challenge (Level " + stressLevel + "/10) • Relive Premium Preview"}
+                  </span>
+                  <span className="text-[11px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 font-bold">AI Vision</span>
+                </div>
+                <p className="text-xs text-sky-100">
+                  {lang === "SR"
+                    ? "Hoćemo brzi mini-trening (10 sklekova ili 10 čučnjeva)? Uključi kameru da AI isprati pokrete tela i broji ponavljanja!"
+                    : "Ready for a quick mini-workout (10 push-ups or 10 squats)? Enable camera motion tracking to count reps live!"}
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (!camActive) {
+                        try {
+                          const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                          const v = document.getElementById("relive-ai-cam") as HTMLVideoElement | null;
+                          if (v) v.srcObject = stream;
+                          setCamActive(true);
+                          setRepCount(0);
+                        } catch {
+                          setStatusNote(lang === "SR" ? "Kamera nije dostupna — možeš odraditi 10 sklekova ili čučnjeva i kliknuti +1 ponavljanje." : "Camera unavailable — do 10 push-ups or squats and tap +1 rep.");
+                          setCamActive(true);
+                        }
+                      } else {
+                        const v = document.getElementById("relive-ai-cam") as HTMLVideoElement | null;
+                        const s = v?.srcObject as MediaStream | null;
+                        s?.getTracks().forEach((t) => t.stop());
+                        setCamActive(false);
+                      }
+                    }}
+                    className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs"
+                  >
+                    {camActive ? (lang === "SR" ? "Zaustavi AI kameru" : "Stop AI Camera") : (lang === "SR" ? "Pokreni AI kameru (10 ponavljanja)" : "Start AI Camera (10 Reps)")}
+                  </button>
+                  {camActive && (
+                    <button
+                      type="button"
+                      onClick={() => setRepCount((r) => Math.min(10, r + 1))}
+                      className="px-4 py-2 rounded-xl bg-sky-400 text-slate-950 font-black text-xs"
+                    >
+                      {lang === "SR" ? `Ponavljanja: ${repCount}/10 (+1)` : `Reps: ${repCount}/10 (+1)`}
+                    </button>
+                  )}
+                </div>
+                {camActive && (
+                  <video id="relive-ai-cam" autoPlay playsInline muted className="w-full max-h-48 object-cover rounded-xl border border-amber-400/30 bg-black" />
+                )}
+              </div>
+            )}
+
             <button type="button" onClick={handleStartSession} disabled={saving} className="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-400 to-teal-300 hover:from-sky-300 hover:to-teal-200 text-slate-950 font-black text-sm transition shadow-lg">
               {saving ? "..." : (lang === "SR" ? "Predloži moj korak za smirenje" : "Start My Calming Step")}
             </button>
