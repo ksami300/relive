@@ -13,6 +13,7 @@ export default function CalmLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [wakingServer, setWakingServer] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [playingFreq, setPlayingFreq] = useState<number | null>(null);
 
@@ -28,7 +29,9 @@ export default function CalmLoginPage() {
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setWakingServer(false);
     setErrorMsg("");
+    const wakeTimer = window.setTimeout(() => setWakingServer(true), 3000);
     try {
       const res = await loginKorisnika(email, password);
       if (res?.success && res?.data?.token) {
@@ -40,7 +43,9 @@ export default function CalmLoginPage() {
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : "Prijava nije uspela. Proverite podatke.");
     } finally {
+      window.clearTimeout(wakeTimer);
       setLoading(false);
+      setWakingServer(false);
     }
   };
 
@@ -87,6 +92,11 @@ export default function CalmLoginPage() {
           <button type="submit" disabled={loading} className="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-teal-300 hover:from-sky-300 hover:to-teal-200 text-slate-950 font-black text-sm transition shadow-lg">
             {loading ? "Otvaram prostor mira..." : "Prijavi se u Relive"}
           </button>
+          {wakingServer && (
+            <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-center text-xs text-amber-200">
+              Budimo cloud server. Prvo pokretanje posle pauze može potrajati do 30 sekundi.
+            </p>
+          )}
         </form>
         <div className="pt-2"><a href="/demo" className="block w-full py-2.5 text-center rounded-xl border border-sky-400/40 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 text-xs font-bold transition">Isprobaj odmah bez registracije (1 besplatna vežba)</a></div>
 

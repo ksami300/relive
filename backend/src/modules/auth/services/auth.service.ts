@@ -30,7 +30,8 @@ export class AuthService {
   }
 
   static async register(dto: RegisterDto) {
-    const { email, password, name } = dto;
+    const email = dto.email.trim().toLowerCase();
+    const { password, name } = dto;
 
     const uocenKorisnik = await prisma.user.findUnique({ where: { email } });
     if (uocenKorisnik) {
@@ -52,7 +53,8 @@ export class AuthService {
   }
 
   static async login(dto: LoginDto) {
-    const { email, password } = dto;
+    const email = dto.email.trim().toLowerCase();
+    const { password } = dto;
 
     const korisnik = await prisma.user.findUnique({ where: { email } });
     const isPasswordValid = await bcrypt.compare(password, korisnik?.password ?? DUMMY_PASSWORD_HASH);

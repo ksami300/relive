@@ -5,11 +5,14 @@ import { AppError } from '../utils/app-error';
 export const validate = (schema: ZodType) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
-      await schema.parseAsync({
+      const validated = await schema.parseAsync({
         body: req.body,
         query: req.query,
         params: req.params,
       });
+      if (validated && typeof validated === 'object' && 'body' in validated) {
+        req.body = validated.body;
+      }
       return next();
     } catch (error) {
       if (error instanceof ZodError) {

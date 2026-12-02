@@ -7,11 +7,18 @@ interface RateLimitRecord {
 }
 
 const memoryCache = new Map<string, RateLimitRecord>();
+const cleanupTimer = setInterval(() => {
+  const now = Date.now();
+  for (const [key, record] of memoryCache) {
+    if (now >= record.resetTime) memoryCache.delete(key);
+  }
+}, 60_000);
+cleanupTimer.unref();
 
 export const rateLimiter = (maxRequests: number, windowMs: number) => {
   return (req: Request, res: Response, next: NextFunction) => {
     const ip = req.ip || req.socket.remoteAddress || 'unknown-ip';
-    const key = `${req.originalUrl}_${ip}`;
+    const key = `${req.method}:${req.baseUrl}${req.path}_${ip}`;
     const now = Date.now();
 
     let record = memoryCache.get(key);

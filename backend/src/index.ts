@@ -17,6 +17,8 @@ import { rateLimiter } from './shared/middlewares/rate-limit.middleware';
 const app = express();
 const server = createServer(app);
 
+app.set('trust proxy', 1);
+
 WebSocketServer.inicijalizuj(server);
 
 app.use(cors({
@@ -32,6 +34,13 @@ app.use(cors({
 }));
 
 app.use(express.json());
+app.get('/health', (_req, res) => {
+  return res.status(200).json({
+    status: 'ok',
+    service: 'relive-backend',
+    timestamp: new Date().toISOString(),
+  });
+});
 app.use('/api/relieve/auth', rateLimiter(10, 60_000));
 app.use('/api/relieve/integrations', rateLimiter(60, 60_000));
 
@@ -45,14 +54,23 @@ app.use(errorHandler);
 
 async function start() {
   try {
-    const kljucevi = Object.keys(BootstrapModule);
-    if (kljucevi.length > 0 && typeof (BootstrapModule as any)[kljucevi[0]] === 'function') {
-      await (BootstrapModule as any)[kljucevi[0]]();
+    const missingConfiguration = ['DATABASE_URL', 'JWT_SECRET', 'JWT_REFRESH_SECRET']
+      .filter((name) => !process.env[name]?.trim());
+    const weakSecrets = ['JWT_SECRET', 'JWT_REFRESH_SECRET']
+      .filter((name) => (process.env[name]?.length ?? 0) < 32);
+    if (missingConfiguration.length || weakSecrets.length) {
+      const invalid = [...missingConfiguration, ...weakSecrets];
+      throw new Error(`Missing or invalid required environment variables: ${[...new Set(invalid)].join(', ')}`);
     }
-    
+
     const port = Number(process.env.PORT ?? 4000);
     if (!Number.isInteger(port) || port < 1 || port > 65535) {
       throw new Error('PORT mora biti ceo broj izmedju 1 i 65535.');
+    }
+
+    const kljucevi = Object.keys(BootstrapModule);
+    if (kljucevi.length > 0 && typeof (BootstrapModule as any)[kljucevi[0]] === 'function') {
+      await (BootstrapModule as any)[kljucevi[0]]();
     }
 
     const host = process.env.HOST ?? '127.0.0.1';
