@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
-import { loginKorisnika } from "../../lib/api";
+import { API_URL, loginKorisnika } from "../../lib/api";
 import { soundEngine } from "../../lib/soundEngine";
 
 export default function CalmLoginPage() {
@@ -16,6 +16,12 @@ export default function CalmLoginPage() {
   const [wakingServer, setWakingServer] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [playingFreq, setPlayingFreq] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (API_URL) {
+      void fetch(`${API_URL}/health`, { cache: "no-store" }).catch(() => undefined);
+    }
+  }, []);
 
   useEffect(() => {
     if (token) router.push("/dashboard");
